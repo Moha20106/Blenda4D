@@ -231,6 +231,9 @@ def columns(window):
     the outermost one on the left: in the viewports, or in the Asset Browser when that is open beside them."""
     if not switch.is_on() or window is None or window.workspace.name != switch.WORKSPACE:
         return []
+    from . import live_viewer
+    if live_viewer.owns(window):
+        return []
     areas = window.screen.areas
     views = [a for a in areas if a.type == "VIEW_3D"]
     if not views or roles.areas(window.screen, "PV_TOP"):  # the Render Viewer's live picture is no viewport to work in

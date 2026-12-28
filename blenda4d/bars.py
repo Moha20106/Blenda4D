@@ -408,6 +408,9 @@ def topbar_right(self, context):
 
 
 def view_header(self, context):
+    from . import live_viewer
+    if live_viewer.owns(context.window):
+        return live_viewer.draw_header(self.layout, context)
     layout = self.layout
     layout.label(text="", icon="COLLAPSEMENU")
     u = 20 * context.preferences.system.ui_scale       # the display and navigation icons on the right: 17 units
