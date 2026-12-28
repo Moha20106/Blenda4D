@@ -25,7 +25,7 @@ These modules are outside the shipped extension and opt in individually. Several
 | protection_b4d | Transform lock controls through a protection tag. |
 | studio_sym | Symmetry, selection, solo, hierarchy and automatic isolation controls. |
 | studio_ten | Preview output, render controls and queue, passes, material tools, scale reset and join. |
-| dome_live_local | Sky and floating rendered viewport. Check follow, refresh, cameras and color/effect controls. Scene color and compositor changes can affect final output. |
+| Live Render Viewer | See [#145](https://github.com/recon007jf/Blenda4D/pull/145) for the current floating viewer and Dome Light action. The separate [Sky Details draft](https://github.com/recon007jf/Blenda4D/pull/146) covers HDRI contribution controls. |
 | bake_blenda | Object context menu for Alembic export and reimport. Pick a fresh file path and check the source remains intact. |
 | workflow_cut_shortcuts_v1 | K then J for bisect, K for knife or L for loop cut. |
 | workflow_Quad_View_V7 | Middle mouse view switching. Check navigation conflicts before enabling. |
