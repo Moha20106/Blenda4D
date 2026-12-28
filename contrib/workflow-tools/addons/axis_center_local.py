@@ -135,7 +135,7 @@ def register():
         with open(paths[key],'wb') as f:f.write(base64.b64decode(img))
     for cl in classes:bpy.utils.register_class(cl)
     bpy.types.WindowManager.aclocal=bpy.props.PointerProperty(type=ACSettings)
-    bpy.app.timers.register(integrate,first_interval=.5)
+    bpy.app.timers.register(integrate,first_interval=.5,persistent=True)
 def unregister():
     if bpy.app.timers.is_registered(integrate):bpy.app.timers.unregister(integrate)
     for obj,k,old,new in patch:
