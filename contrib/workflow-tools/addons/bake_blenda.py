@@ -182,7 +182,7 @@ def register():
     bpy.types.Scene.abcb_options=bpy.props.PointerProperty(type=ABCB_Settings)
     bpy.types.VIEW3D_MT_object_context_menu.append(draw)
     menus.append(bpy.types.VIEW3D_MT_object_context_menu)
-    if attach():bpy.app.timers.register(attach,first_interval=2.)
+    if attach():bpy.app.timers.register(attach,first_interval=2.,persistent=True)
 def unregister():
     if bpy.app.timers.is_registered(attach):bpy.app.timers.unregister(attach)
     for menu in menus:menu.remove(draw)
