@@ -175,7 +175,7 @@ def register():
     path=os.path.join(folder.name,'circle.png');icon()
     bpy.utils.register_class(FC_OT_drag)
     bpy.utils.register_tool(FC_tool,after={'builtin.to_sphere'})
-    bpy.app.timers.register(attach,first_interval=2.)
+    bpy.app.timers.register(attach,first_interval=2.,persistent=True)
 def unregister():
     if bpy.app.timers.is_registered(attach):bpy.app.timers.unregister(attach)
     for o,k,old,new in hooks:
