@@ -18,7 +18,7 @@ def attach():
     t._items=items
     for w in bpy.context.window_manager.windows:t._redraw(w)
 def register():
-    bpy.app.timers.register(attach,first_interval=2.5)
+    bpy.app.timers.register(attach,first_interval=2.5,persistent=True)
 def unregister():
     if bpy.app.timers.is_registered(attach):bpy.app.timers.unregister(attach)
     for t,m,old,items in hooks:
