@@ -201,7 +201,7 @@ def integrate():
 def register():
     load_icons()
     bpy.utils.register_class(SS_OT_action)
-    bpy.app.timers.register(integrate,first_interval=1.5)
+    bpy.app.timers.register(integrate,first_interval=1.5,persistent=True)
 def unregister():
     if bpy.app.timers.is_registered(integrate):bpy.app.timers.unregister(integrate)
     for obj,k,old,new in hooks:
