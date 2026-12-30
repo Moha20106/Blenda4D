@@ -2,9 +2,14 @@
 
 Contributed by Moha20106, with AI-assisted development. These optional prototypes adapt familiar motion-design modeling controls to Blenda 4D. We welcome reuse, editing, redesign and partial integration under GPL-3.0-or-later. The project can choose individual tools and change their names, shortcuts and placement.
 
-## Try it in a separate profile
+## Testing Instructions
 
-Use Blender 5.2.1 LTS with Blenda 4D 1.0.11 installed as an extension. Use a disposable profile and a copy of a scene. Copy the **contents** of the adjacent `addons` directory to the profile's `5.2/scripts/addons` folder. Restart, enable Blenda 4D, switch to its layout and enable only the desired modules under Preferences → Add-ons. Allow the toolbar registration timers to run. Avoid installing duplicate editions alongside these modules. Disable in reverse order and restart before removing the files. Do not install the whole repository as an extension.
+Review one proposed module at a time in an isolated Blenda 4D profile with a copy of a scene. The reference environment used Blender 5.2.1 LTS and Blenda 4D 1.0.11. Each individual pull request identifies its source, a test case and the expected result.
+
+1. Record the original selection, geometry, viewport state or key binding involved in the test. Allow any toolbar registration timers to finish.
+2. Exercise the command in the relevant mode using the cases below. Compare the result with the baseline. Check a second selection or a cancelled operation where applicable.
+3. Switch layouts, reload a file and disable the module. Check for duplicate controls, lingering handlers and shortcuts that still intercept input.
+4. Review which parts could use existing Blenda 4D registration points before integrating the proposal.
 
 These modules are outside the shipped extension and opt in individually. Several wrap private toolbar, menu or manager functions and depend on registration order. Before native integration, move those hooks into supported registration points, scope keymaps to Blenda mode and test disabling, reloading and the layout switch. The public edition substitutes built-in symbols and existing project icons for local artwork. No profile, project scene, or recovery archive is required.
 
@@ -25,7 +30,7 @@ These modules are outside the shipped extension and opt in individually. Several
 | protection_b4d | Transform lock controls through a protection tag. |
 | studio_sym | Symmetry, selection, solo, hierarchy and automatic isolation controls. |
 | studio_ten | Preview output, render controls and queue, passes, material tools, scale reset and join. |
-| Live Render Viewer | See [#145](https://github.com/recon007jf/Blenda4D/pull/145) for the current floating viewer and Dome Light action. The separate [Sky Details draft](https://github.com/recon007jf/Blenda4D/pull/146) covers HDRI contribution controls. |
+| Live Render Viewer | See [#148](https://github.com/recon007jf/Blenda4D/pull/148) for the current floating viewer and Dome Light action. The separate [Sky Details draft](https://github.com/recon007jf/Blenda4D/pull/149) covers HDRI contribution controls. |
 | bake_blenda | Object context menu for Alembic export and reimport. Pick a fresh file path and check the source remains intact. |
 | workflow_cut_shortcuts_v1 | K then J for bisect, K for knife or L for loop cut. |
 | workflow_Quad_View_V7 | Middle mouse view switching. Check navigation conflicts before enabling. |
@@ -42,4 +47,4 @@ The following observations are from the development setup on Windows. The public
 * Basic pen drawing produced three-, four- and five-sided faces. Automatic welding and coincident curve points need further coverage. A neighboring pair on a Bézier curve merged in the trial. Curves with shape keys are excluded.
 * Selection updates were exercised after adding and removing elements. Fit Circle was exercised in all three component modes. On a 4×4 face patch the 16 boundary points formed a circle while the nine inside stayed fixed.
 * The live viewer followed geometry, material, light and zoom changes. Pause switches to solid display. Alembic import reproduced test cube motion and scale. Face selections depend on matching topology.
-* Before integration check selected and unselected solid and rendered views, both UI styles, manager rows, key conflicts, save/reopen and full switch restoration. Treat this as a review collection, not a tested release.
+* Before integration check selected and unselected solid and rendered views, both UI styles, manager rows, key conflicts, save/reopen and full switch restoration. The individual proposals remain open for integration review.
