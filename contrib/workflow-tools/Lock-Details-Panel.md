@@ -2,14 +2,14 @@
 
 Keep an element editable in the Blenda 4D **Attributes** panel while you select something else in the viewport or Object Manager. For example, keep a light's intensity in view while you select the meshes it illuminates. You can still move the selected meshes in the viewport.
 
-[Download the add-on source](addons/lock_details_panel.py)
+## Testing Instructions
 
-## Install
+Review the [panel module](addons/lock_details_panel.py) in an isolated Blenda 4D profile. The reference checks used Blender 5.2.1 LTS and Blenda 4D 1.0.11 on Windows.
 
-1. Enable Blenda 4D and switch to its layout. This version was tested with Blenda 4D 1.0.11 and Blender 5.2.1 LTS on Windows.
-2. Open the source link above and choose **Download raw file**. Save it as `lock_details_panel.py`.
-3. In Blender, go to **Edit → Preferences → Add-ons**, open the menu at the top right and choose **Install from Disk**. Select that Python file and enable **Lock Details Panel**.
-4. Open **Attributes**. The padlock sits at the right end of the menu row above the element name. Long names shorten on their own line. On narrow panels, extra menus move into the overflow menu.
+1. Select a light and lock **Attributes**. Select a mesh and edit the displayed intensity. Only the light should change, and the mesh should stay selected.
+2. Narrow the panel and try a long name. The padlock should stay at the right end of the menu row. The name should shorten on its own line and extra menus should move into the overflow menu.
+3. Unlock the panel. It should immediately show the selected mesh. Repeat with two panels and confirm their locks operate independently.
+4. On a scene copy, delete the locked target and switch scenes. Check that the panel releases stale references. Disable and re-enable the module and check for duplicate controls or drop handlers.
 
 The add-on works independently of Area Light Update. If you use a version of Area Light Update with its own lock, disable that version before enabling this add-on. The optional Project workflow was tested with Area Light Update 1.1.8. The Project tab comes from that separate add-on.
 
