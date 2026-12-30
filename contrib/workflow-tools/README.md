@@ -22,6 +22,7 @@ These modules are outside the shipped extension and opt in individually. Several
 | geo_axis_b4d | Geometry and pivot placement options in the create column. |
 | dtf_blenda | Place selected objects on the floor. |
 | mesh_tools_b4d | Make editable, reset transforms and separate loose mesh islands. |
+| [Lock Details Panel 1.0.0](Lock-Details-Panel.md) | Keep the current element editable in Attributes while selecting other objects. Click the padlock again to follow selection. [Source](addons/lock_details_panel.py) |
 | protection_b4d | Transform lock controls through a protection tag. |
 | studio_sym | Symmetry, selection, solo, hierarchy and automatic isolation controls. |
 | studio_ten | Preview output, render controls and queue, passes, material tools, scale reset and join. |
