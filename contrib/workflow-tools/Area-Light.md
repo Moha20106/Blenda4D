@@ -7,13 +7,19 @@
 | ![Studio shading on the two spheres with the Area preview off](images/area-light/viewport-off.jpg) | ![A warm key reaches the left sphere and the plinth in Solid shading](images/area-light/viewport-on.jpg) |
 | ![Viewport Preview with Illumination off](images/area-light/illumination-off.png) | ![Viewport Preview with Illumination on at a multiplier of one](images/area-light/illumination-on.png) |
 
-[Install](#install) · [Viewport](#viewport-lighting) · [General](#color-and-power) · [Gobo](#gobo-texture) · [Details](#shape-and-aim) · [Contributions](#contributions) · [Rays](#ray-controls) · [Shadow](#shadow) · [Project](#project) · [Mesh](#mesh) · [Passes](#passes-and-export)
+[Testing Instructions](#testing-instructions) · [Viewport](#viewport-lighting) · [General](#color-and-power) · [Gobo](#gobo-texture) · [Details](#shape-and-aim) · [Contributions](#contributions) · [Rays](#ray-controls) · [Shadow](#shadow) · [Project](#project) · [Mesh](#mesh) · [Passes](#passes-and-export)
 
-## Install
+## Testing Instructions
 
-1. Download [Area-Light-Update-1.1.18.zip](downloads/Area-Light-Update-1.1.18.zip) using **Download raw file**. The archive contains the [single add-on module](addons/area_shadow_072.py). Choose one installation method.
-2. In Blender 5.2 with Blenda 4D, use **Edit → Preferences → Add-ons → Install from Disk**. Select the ZIP, enable **Area Light Update** and check the version. Keep one copy enabled.
-3. Select **Cycles**, add an Area Light and open **Attributes → Details**. Use a local, editable light with its own data block. Start with a simple Emission shader for the examples below.
+Use a copy of a Cycles scene with a matte object, a glossy object and a single planar Area Light. The [review module](addons/area_shadow_072.py) and the [1.1.18 archive](downloads/Area-Light-Update-1.1.18.zip) contain the same source. Use one copy in an isolated Blenda 4D profile.
+
+1. In **Solid → Studio**, switch **Details → Viewport Preview → Illumination** off and on. Move the light. The lit area should follow the source.
+2. Compare 125 W at **Illumination Adjustment** 1.000 with 500 W at 0.250. The preview should look the same. At a fixed 500 W, changing only the adjustment should leave Cycles output and light passes unchanged.
+3. With **Shadow Strength** off, reduce **Specular** and restore it. Check the highlight on the glossy object and confirm that all four sliders remain available.
+4. Switch **Project** between **Include** and **Exclude** for one receiver. Check the result with a second light in a separate group. Only the edited source should change.
+5. Assign a mesh emitter in a scattering medium. Compare **Volume Direct** with its Volume weight at 0, 0.5 and 1. Compare saved group passes from the same frame with the viewer’s EXR extraction. Live solo is an approximation.
+
+For integration review, switch layouts and disable the module. Check that the lighting overlay disappears and that the host controls return without duplicate rows.
 
 ## Viewport lighting
 
